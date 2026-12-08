@@ -86,4 +86,4 @@ The [evaluation report](event-tracker/evaluation/FINAL_REPORT_EVALUATION_DRAFT.m
 
 ## AI assistance
 
-The [AI-use declaration](submission/AI-USE.md) lists tools and models, their roles, available prompt records and gaps in the archive. OpenAI Codex (GPT-6 family) also assisted with this README revision and verification. The requests for this revision were `重写main分支下最新版本的readme，按照这个文件里的要求` and `写好了推上去`.
+The [AI-use declaration](submission/AI-USE.md) lists tools and models, their roles, available prompt records and gaps in the archive. OpenAI Codex (GPT-6 family) also assisted with this README revision and verification. 

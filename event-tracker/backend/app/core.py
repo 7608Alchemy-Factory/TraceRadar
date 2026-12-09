@@ -5,7 +5,8 @@ from dotenv import load_dotenv
 from .secret_storage import read_api_key, save_env
 
 ROOT = Path(__file__).resolve().parents[2]
-for env_file in (ROOT / '.env', ROOT.parent / '.env'):
+ENV_PATH = Path(os.getenv('TRACERADAR_ENV_PATH') or ROOT / '.env')
+for env_file in (ENV_PATH, ROOT.parent / '.env'):
     save_env(env_file)
     load_dotenv(env_file, override=False)
 
@@ -19,7 +20,7 @@ def _env_bool(name: str, default: bool = True) -> bool:
 
 @dataclass
 class Settings:
-    env_path: Path = ROOT / '.env'
+    env_path: Path = ENV_PATH
     database_path: str = os.getenv('DATABASE_PATH', str(ROOT / 'data/tracker.db'))
     provider: str = os.getenv('MODEL_PROVIDER', 'mock')
     api_key: str = field(default_factory=lambda: read_api_key('QWEN_API_KEY'), repr=False)

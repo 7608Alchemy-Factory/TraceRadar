@@ -12,3 +12,4 @@ evaluation/reports/benchmark-local/
 evaluation/reports/live-local/
 data/
 *.db*
+.vercel/

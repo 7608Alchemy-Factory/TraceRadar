@@ -1,0 +1,10 @@
+*
+!Dockerfile
+!backend/
+!backend/requirements.lock.txt
+!backend/hosted.py
+!backend/app/
+!backend/app/**
+backend/app/**/__pycache__/
+!fixtures/
+!fixtures/**

@@ -2424,3 +2424,12 @@ footer > span:last-child {
     display: inline-flex;
   }
 }
+
+.demo-banner {
+  padding: 9px 16px;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: #382566;
+  color: #fff;
+}

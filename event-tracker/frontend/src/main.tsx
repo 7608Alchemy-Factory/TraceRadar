@@ -15,7 +15,7 @@ import { CoverImage } from "./covers";
 import { Preferences } from "./preferences";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { api, json } from "./api";
+import { api, demoMode, json } from "./api";
 import type {
   Topic,
   Source,
@@ -707,7 +707,8 @@ function App() {
     setToast(
       manual
         ? t("新闻已提交，正在处理。")
-        : t("检查已启动，可在运行记录中查看进度。"),
+        : demoMode ? (language === "en" ? "Simulated check started." : language === "zh-Hant" ? "已開始模擬檢查。" : "已开始模拟检查。")
+          : t("检查已启动，可在运行记录中查看进度。"),
     );
     await refresh();
   }
@@ -851,6 +852,10 @@ function App() {
     await refresh();
   }
   function showDialog(d: Dialog) {
+    if (demoMode && d !== "inbox") {
+      setToast(language === "en" ? "This demo supports sample data and simulated checks." : language === "zh-Hant" ? "演示版提供示例資料與模擬檢查。" : "演示版提供示例数据与模拟检查。");
+      return;
+    }
     setError("");
     setDialog(d);
   }
@@ -1147,7 +1152,7 @@ function App() {
           ? t("正在检查…")
           : provider === "qwen" && !model?.configured
             ? t("打开模型配置")
-            : t("开始检查")}
+            : demoMode ? (language === "en" ? "Simulate check" : language === "zh-Hant" ? "模擬檢查" : "模拟检查") : t("开始检查")}
       </button>
       <button
         className="text-button full"
@@ -2298,6 +2303,11 @@ function App() {
 
   return (
     <TranslationContext.Provider value={tr}><div className="workspace" style={{ "--sidebar-width": `${sidebar.width}px` } as React.CSSProperties}>
+      {demoMode && <div className="demo-banner" role="note">
+        {language === "en" ? "Demo · Sample data only. Open ExampleSoft and start a simulated check."
+          : language === "zh-Hant" ? "演示版 · 使用示例資料。打開 ExampleSoft 並開始模擬檢查。"
+          : "演示版 · 使用示例数据。打开 ExampleSoft 并开始模拟检查。"}
+      </div>}
       {!selected ? (
         <ProjectHome
           topics={orderedTopics}

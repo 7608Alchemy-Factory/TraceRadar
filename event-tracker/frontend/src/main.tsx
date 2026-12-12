@@ -2304,9 +2304,9 @@ function App() {
   return (
     <TranslationContext.Provider value={tr}><div className="workspace" style={{ "--sidebar-width": `${sidebar.width}px` } as React.CSSProperties}>
       {demoMode && <div className="demo-banner" role="note">
-        {language === "en" ? "Demo · Sample data only. Open ExampleSoft and start a simulated check."
-          : language === "zh-Hant" ? "演示版 · 使用示例資料。打開 ExampleSoft 並開始模擬檢查。"
-          : "演示版 · 使用示例数据。打开 ExampleSoft 并开始模拟检查。"}
+        {language === "en" ? "Demo · Sample data only. Open a sample topic and start a simulated check."
+          : language === "zh-Hant" ? "演示版 · 使用示例資料。打開一個示例主題並開始模擬檢查。"
+          : "演示版 · 使用示例数据。打开一个示例主题并开始模拟检查。"}
       </div>}
       {!selected ? (
         <ProjectHome
